@@ -1,7 +1,4 @@
-
 # Define Hetzner cloud provider
-
-
 terraform {
   required_providers {
     hcloud = {
@@ -24,6 +21,7 @@ resource "hcloud_server" "helloServer" {
   firewall_ids =  [hcloud_firewall.sshFw.id]
   ssh_keys = [hcloud_ssh_key.loginUser.id]
 }
+
 #Firewall:
 resource "hcloud_firewall" "sshFw" {
   name = "ssh-firewall"
@@ -34,8 +32,15 @@ resource "hcloud_firewall" "sshFw" {
     source_ips = ["0.0.0.0/0", "::/0"]
   }
 }
+
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser" {
   name       = "se109@hdm-stuttgart.de"
   public_key = file("~/.ssh/id_ed25519.pub")
+}
+
+#SSH-Key:
+resource "hcloud_ssh_key" "loginUser" {
+  name       = "jb321@hdm-stuttgart.de"
+  public_key = file("ssh/id_ed25519_infra.pub")
 }
