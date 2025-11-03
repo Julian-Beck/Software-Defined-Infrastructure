@@ -18,8 +18,9 @@ resource "hcloud_server" "helloServer" {
   name         = "hello"
   image        =  "debian-13"
   server_type  =  "cx23"  
+  user_data    = file("init.sh") #Automatic Nginx Instalation"
   firewall_ids =  [hcloud_firewall.sshFw.id]
-  ssh_keys = [hcloud_ssh_key.loginUser.id]
+  ssh_keys = [hcloud_ssh_key.loginUser1.id, hcloud_ssh_key.loginUser2.id]
 }
 
 #Firewall:
@@ -34,13 +35,13 @@ resource "hcloud_firewall" "sshFw" {
 }
 
 #SSH-Key:
-resource "hcloud_ssh_key" "loginUser" {
+resource "hcloud_ssh_key" "loginUser1" {
   name       = "se109@hdm-stuttgart.de"
-  public_key = file("~/.ssh/id_ed25519.pub")
+  public_key = file("ssh/id_ed25519.pub")
 }
 
 #SSH-Key:
-resource "hcloud_ssh_key" "loginUser" {
+resource "hcloud_ssh_key" "loginUser2" {
   name       = "jb321@hdm-stuttgart.de"
   public_key = file("ssh/id_ed25519_infra.pub")
 }
