@@ -13,26 +13,6 @@ provider "hcloud" {
   token = var.hcloud_token
 }
 
-# Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
-  image        =  "debian-13"
-  server_type  =  "cx23"  
-  user_data    = file("init.sh") #Automatic Nginx Instalation"
-  firewall_ids =  [hcloud_firewall.sshFw.id]
-  ssh_keys = [hcloud_ssh_key.loginUser1.id, hcloud_ssh_key.loginUser2.id]
-}
-
-#Firewall:
-resource "hcloud_firewall" "sshFw" {
-  name = "ssh-firewall"
-  rule {
-    direction = "in"
-    protocol  = "tcp"
-    port      = "22"
-    source_ips = ["0.0.0.0/0", "::/0"]
-  }
-}
 
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser1" {
@@ -44,4 +24,49 @@ resource "hcloud_ssh_key" "loginUser1" {
 resource "hcloud_ssh_key" "loginUser2" {
   name       = "jb321@hdm-stuttgart.de"
   public_key = file("ssh/id_ed25519_infra.pub")
+}
+
+#private SSH-Key Server
+resource "tls_private_key" "host" {
+  algorithm   = "ED25519"
+}
+
+resource "local_file" "user_data" {
+  content  = templatefile("init/userData.yml", {
+     host_ed25519_private = indent(4, tls_private_key.host.private_key_openssh)
+     host_ed25519_public  = indent(4, tls_private_key.host.public_key_openssh)})
+  filename = "gen/userData.yml"
+}
+
+
+
+# Firewall:
+resource "hcloud_firewall" "sshFw" {
+  name = "ssh-firewall"
+  rule {
+    direction = "in"
+    protocol  = "tcp"
+    port      = "22"
+    source_ips = ["0.0.0.0/0", "::/0"]
+  }
+}
+
+
+# Create a server
+resource "hcloud_server" "helloServer" {
+  name         = "hello"
+  image        =  "debian-13"
+  server_type  =  "cx23"  
+  user_data    = local_file.user_data.content # file(gen/userData.yml)
+  firewall_ids =  [hcloud_firewall.sshFw.id]
+  ssh_keys = [hcloud_ssh_key.loginUser1.id, hcloud_ssh_key.loginUser2.id]
+}
+
+resource "local_file" "known_hosts" {
+  content = join(" "
+    ,[ hcloud_server.helloServer.ipv4_address
+    , tls_private_key.host.public_key_openssh ]
+  )
+  filename        = "gen/known_hosts"
+  file_permission = "644"
 }

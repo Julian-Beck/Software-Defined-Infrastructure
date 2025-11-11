@@ -1,0 +1,15 @@
+#cloud-config
+ssh_keys:
+  ed25519_private: |
+    ${host_ed25519_private}
+  ed25519_public: |
+    ${host_ed25519_public}
+packages:
+  - nginx
+  - btop
+runcmd:
+  - systemctl enable nginx
+  - rm /var/www/html/*
+  - >
+    echo "I'm Nginx @ $(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com) 
+    created $(date -u)" >> /var/www/html/index.html
