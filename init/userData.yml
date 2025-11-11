@@ -18,6 +18,8 @@ users:
   - name: root
     shell: /usr/sbin/nologin
 
+ssh_pwauth: False
+
 packages:
   - nginx
   - btop
@@ -27,7 +29,4 @@ runcmd:
   - >
     echo "I'm Nginx @ $(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com) 
     created $(date -u)" >> /var/www/html/index.html
-  - echo "PasswordAuthentication no" >> /etc/ssh/ssh_config
-  
-  
-  - systemctl restart ssh
+  - passwd -l root
