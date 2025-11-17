@@ -17,13 +17,13 @@ provider "hcloud" {
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser1" {
   name       = "se109"
-  public_key = file("ssh/id_ed25519.pub")
+  public_key = file("../ssh/id_ed25519.pub")
 }
 
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser2" {
   name       = "jb321"
-  public_key = file("ssh/id_ed25519_infra.pub")
+  public_key = file("../ssh/id_ed25519_infra.pub")
 }
 
 #private SSH-Key Server
@@ -32,14 +32,14 @@ resource "tls_private_key" "host" {
 }
 
 resource "local_file" "user_data" {
-  content  = templatefile("init/userData.yml", {
+  content  = templatefile("cloud-template.yml", {
      host_ed25519_private = tls_private_key.host.private_key_openssh
      host_ed25519_public  = tls_private_key.host.public_key_openssh
      devopsUsername       = "devops"
      public_ssh_user1 = hcloud_ssh_key.loginUser1.public_key
      public_ssh_user2 = hcloud_ssh_key.loginUser2.public_key
      })
-     filename = "gen/userData.yml"
+     filename = "../gen/cloud-template.yml"
 }
 
 
@@ -61,9 +61,8 @@ resource "hcloud_server" "helloServer" {
   name         = "hello"
   image        =  "debian-13"
   server_type  =  "cx23"  
-  user_data    = local_file.user_data.content # file(gen/userData.yml)
+  user_data    = local_file.user_data.content # file(gen/cloud-template.yml)
   firewall_ids =  [hcloud_firewall.sshFw.id]
-  #ssh_keys = [hcloud_ssh_key.loginUser1.id, hcloud_ssh_key.loginUser2.id]
 }
 
 resource "local_file" "known_hosts" {
@@ -71,6 +70,6 @@ resource "local_file" "known_hosts" {
     ,[ hcloud_server.helloServer.ipv4_address
     , tls_private_key.host.public_key_openssh ]
   )
-  filename        = "gen/known_hosts"
+  filename        = "../gen/known_hosts"
   file_permission = "644"
 }

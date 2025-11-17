@@ -1,4 +1,5 @@
 secrets*
+gen
 
 # Local .terraform directories
 .terraform/
