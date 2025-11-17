@@ -1,5 +1,6 @@
 secrets*
 gen
+bin
 
 # Local .terraform directories
 .terraform/

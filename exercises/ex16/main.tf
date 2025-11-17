@@ -81,3 +81,11 @@ resource "local_file" "ssh_script" {
   })
   filename        = "../bin/ssh.sh"
 }
+
+resource "local_file" "scp_script" {
+  content = templatefile("template/scp-template.yml", {
+    devopsUsername = var.devopsUsername,
+    ip = hcloud_server.helloServer.ipv4_address
+  })
+  filename        = "../bin/scp.sh"
+}
