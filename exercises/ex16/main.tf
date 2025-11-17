@@ -32,10 +32,10 @@ resource "tls_private_key" "host" {
 }
 
 resource "local_file" "user_data" {
-  content  = templatefile("cloud-template.yml", {
+  content  = templatefile("template/cloud-template.yml", {
      host_ed25519_private = tls_private_key.host.private_key_openssh
      host_ed25519_public  = tls_private_key.host.public_key_openssh
-     devopsUsername       = "devops"
+     devopsUsername       = var.devopsUsername
      public_ssh_user1 = hcloud_ssh_key.loginUser1.public_key
      public_ssh_user2 = hcloud_ssh_key.loginUser2.public_key
      })
@@ -72,4 +72,12 @@ resource "local_file" "known_hosts" {
   )
   filename        = "../gen/known_hosts"
   file_permission = "644"
+}
+
+resource "local_file" "ssh_script" {
+  content = templatefile("template/ssh-template.yml", {
+    devopsUsername = var.devopsUsername,
+    ip = hcloud_server.helloServer.ipv4_address
+  })
+  filename        = "../bin/ssh.sh"
 }

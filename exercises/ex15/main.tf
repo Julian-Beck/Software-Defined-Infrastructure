@@ -32,7 +32,7 @@ resource "tls_private_key" "host" {
 }
 
 resource "local_file" "user_data" {
-  content  = templatefile("cloud-template.yml", {
+  content  = templatefile("template/cloud-template.yml", {
      host_ed25519_private = tls_private_key.host.private_key_openssh
      host_ed25519_public  = tls_private_key.host.public_key_openssh
      devopsUsername       = "devops"
