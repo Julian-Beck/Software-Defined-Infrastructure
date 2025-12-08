@@ -1,8 +1,8 @@
 #!/bin/sh 
 
-aptitude update && aptitude -y 
+aptitude update && aptitude upgrade -y
 
-upgrade apt install nginx -y 
+apt install nginx -y 
 
 systemctl enable nginx 
 
