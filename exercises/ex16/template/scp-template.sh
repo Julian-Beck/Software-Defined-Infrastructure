@@ -7,5 +7,3 @@ if [ $# -lt 2 ]; then
 else
    scp -o UserKnownHostsFile="$GEN_DIR/known_hosts" $1 ${devopsUsername}@${ip}:$2
 fi
-
-# end of script
