@@ -75,7 +75,7 @@ resource "local_file" "known_hosts" {
 }
 
 resource "local_file" "ssh_script" {
-  content = templatefile("template/ssh-template.yml", {
+  content = templatefile("{path.module}/template/ssh-template.sh", {
     devopsUsername = var.devopsUsername,
     ip = hcloud_server.helloServer.ipv4_address
   })
@@ -83,7 +83,7 @@ resource "local_file" "ssh_script" {
 }
 
 resource "local_file" "scp_script" {
-  content = templatefile("template/scp-template.yml", {
+  content = templatefile("{path.module}/template/scp-template.sh", {
     devopsUsername = var.devopsUsername,
     ip = hcloud_server.helloServer.ipv4_address
   })
