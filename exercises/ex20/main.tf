@@ -64,7 +64,7 @@ resource "hcloud_server" "helloServer" {
   name         = "hello"
   image        =  "debian-13"
   server_type  =  "cx23"
-  location  = "hel1-dc2" # !
+  location  = "hel1" # !
   user_data    = local_file.user_data.content # file(gen/cloud-template.yml)
   firewall_ids =  [hcloud_firewall.sshFw.id]
 }
@@ -72,7 +72,7 @@ resource "hcloud_server" "helloServer" {
 # Create a volume
 resource "hcloud_volume" "volume01" {
   name      = "volume1"
-  location = "hel1-dc2"
+  location = "hel1"
   size      = 10
   automount = false # set to false
   format    = "xfs"

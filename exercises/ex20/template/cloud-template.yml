@@ -39,3 +39,5 @@ runcmd:
   - passwd -l root # disable root login
   - upadtedb
   - udevadm trigger -c add -s block -p ID_VENDOR=HC --verbose -p ID_MODEL=Volume
+  - mkdir /${volumename}
+  - echo ${device} /${volumename} xfs rw,defaults 0 2 >> /etc/fstab

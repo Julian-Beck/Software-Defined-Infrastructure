@@ -33,15 +33,14 @@ resource "tls_private_key" "host" {
 
 resource "local_file" "user_data" {
   content  = templatefile("template/cloud-template.yml", {
-     host_ed25519_private = tls_private_key.host.private_key_openssh
-     host_ed25519_public  = tls_private_key.host.public_key_openssh
-     devopsUsername       = "devops"
+     host_ed25519_private = tls_private_key.host.private_key_openssh # server!
+     host_ed25519_public  = tls_private_key.host.public_key_openssh # server!
+     devopsUsername       = "devops"  # user !
      public_ssh_user1 = hcloud_ssh_key.loginUser1.public_key
      public_ssh_user2 = hcloud_ssh_key.loginUser2.public_key
      })
      filename = "../gen/cloud-template.yml"
 }
-
 
 
 # Firewall:
@@ -65,6 +64,7 @@ resource "hcloud_server" "helloServer" {
   firewall_ids =  [hcloud_firewall.sshFw.id]
 }
 
+# generiert known host datei local -> dient dazu, keinen unbekannten fingerprints vertrauen zu müssen
 resource "local_file" "known_hosts" {
   content = join(" "
     ,[ hcloud_server.helloServer.ipv4_address

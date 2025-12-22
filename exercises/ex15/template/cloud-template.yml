@@ -38,3 +38,5 @@ runcmd:
     created $(date -u)" >> /var/www/html/index.html
   - passwd -l root # disable root login
   - upadtedb
+  - systemctl daemon-reload 
+  - mount -a
