@@ -42,8 +42,6 @@ resource "local_file" "user_data" {
      filename = "gen/cloud-template.yml"
 }
 
-
-
 # Firewall:
 resource "hcloud_firewall" "sshFw" {
   name = "ssh-firewall"
@@ -55,7 +53,6 @@ resource "hcloud_firewall" "sshFw" {
   }
 }
 
-
 # Create a server
 resource "hcloud_server" "helloServer" {
   name         = "hello"
@@ -65,10 +62,17 @@ resource "hcloud_server" "helloServer" {
   firewall_ids =  [hcloud_firewall.sshFw.id]
 }
 
+module "HostMetaData" {
+  source       = "../modules/HostMetaData"
+  name         = hcloud_server.helloServer.name
+  ipv4_address = hcloud_server.helloServer.ipv4_address
+  ipv6_address = hcloud_server.helloServer.ipv6_address
+  location = hcloud_server.helloServer.location
+}
 
 module "createSshKnownHosts" {
   source = "../modules/SshKnownHosts"
   loginUsername        = var.devopsUsername
-  serverNameOrIp       = hcloud_server.helloServer.ipv4_address
+  serverNameOrIp       = hcloud_server.newServer.ipv4_address
   serverHostPublicKey  = tls_private_key.host.public_key_openssh
 }

@@ -23,7 +23,7 @@ resource "hcloud_ssh_key" "loginUser1" {
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser2" {
   name       = "jb321"
-  public_key = file("../ssh/id_ed25519_gitlab.pub")
+  public_key = file("../ssh/id_ed25519_infra.pub")
 }
 
 #private SSH-Key Server
@@ -83,8 +83,7 @@ resource "hcloud_volume" "volume01" {
 resource "hcloud_volume_attachment" "main" {
   volume_id=hcloud_volume.volume01.id
   server_id=hcloud_server.helloServer.id  
-  }
-
+}
 
 module "createSshKnownHosts" {
   source = "../modules/SshKnownHosts"
