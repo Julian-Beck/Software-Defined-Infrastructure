@@ -57,8 +57,8 @@ resource "hcloud_firewall" "sshFw" {
 
 
 # Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
+resource "hcloud_server" "mainServer" {
+  name         = "main-server"
   image        =  "debian-13"
   server_type  =  "cx23"  
   user_data    = local_file.user_data.content # file(gen/cloud-template.yml)
@@ -69,15 +69,24 @@ resource "hcloud_server" "helloServer" {
 resource "hcloud_volume" "volume01" {
   name      = "volume1"
   size      = 10
-  server_id = hcloud_server.helloServer.id
+  server_id = hcloud_server.mainServer.id
   automount = true
   format    = "xfs"
+}
+
+module "HostMetaData" {
+  source       = "../modules/HostMetaData"
+  name         = hcloud_server.mainServer.name
+  ipv4_address = hcloud_server.mainServer.ipv4_address
+  ipv6_address = hcloud_server.mainServer.ipv6_address
+  location = hcloud_server.mainServer.location
+  volume_linuxdevice = hcloud_volume.volume01.linux_device
 }
 
 
 module "createSshKnownHosts" {
   source = "../modules/SshKnownHosts"
   loginUsername        = var.devopsUsername
-  serverNameOrIp       = hcloud_server.helloServer.ipv4_address
+  serverNameOrIp       = hcloud_server.mainServer.ipv4_address
   serverHostPublicKey  = tls_private_key.host.public_key_openssh
 }

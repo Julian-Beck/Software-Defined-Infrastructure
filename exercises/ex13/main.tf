@@ -37,8 +37,8 @@ resource "hcloud_firewall" "sshFw" {
 }
 
 # Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
+resource "hcloud_server" "mainServer" {
+  name         = "main-server"
   image        =  "debian-13"
   server_type  =  "cx23"
   firewall_ids =  [hcloud_firewall.sshFw.id]

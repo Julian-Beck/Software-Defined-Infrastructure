@@ -13,7 +13,6 @@ provider "hcloud" {
   token = var.hcloud_token
 }
 
-
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser1" {
   name       = "se109"
@@ -54,8 +53,8 @@ resource "hcloud_firewall" "sshFw" {
 }
 
 # Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
+resource "hcloud_server" "mainServer" {
+  name         = "main-server"
   image        =  "debian-13"
   server_type  =  "cx23"  
   user_data    = local_file.user_data.content # file(gen/cloud-template.yml)
@@ -64,15 +63,15 @@ resource "hcloud_server" "helloServer" {
 
 module "HostMetaData" {
   source       = "../modules/HostMetaData"
-  name         = hcloud_server.helloServer.name
-  ipv4_address = hcloud_server.helloServer.ipv4_address
-  ipv6_address = hcloud_server.helloServer.ipv6_address
-  location = hcloud_server.helloServer.location
+  name         = hcloud_server.mainServer.name
+  ipv4_address = hcloud_server.mainServer.ipv4_address
+  ipv6_address = hcloud_server.mainServer.ipv6_address
+  location = hcloud_server.mainServer.location
 }
 
 module "createSshKnownHosts" {
   source = "../modules/SshKnownHosts"
   loginUsername        = var.devopsUsername
-  serverNameOrIp       = hcloud_server.newServer.ipv4_address
+  serverNameOrIp       = hcloud_server.mainServer.ipv4_address
   serverHostPublicKey  = tls_private_key.host.public_key_openssh
 }

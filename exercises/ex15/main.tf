@@ -56,8 +56,8 @@ resource "hcloud_firewall" "sshFw" {
 
 
 # Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
+resource "hcloud_server" "mainServer" {
+  name         = "main-server"
   image        =  "debian-13"
   server_type  =  "cx23"  
   user_data    = local_file.user_data.content # file(gen/cloud-template.yml)
@@ -67,7 +67,7 @@ resource "hcloud_server" "helloServer" {
 # generiert known host datei local -> dient dazu, keinen unbekannten fingerprints vertrauen zu müssen
 resource "local_file" "known_hosts" {
   content = join(" "
-    ,[ hcloud_server.helloServer.ipv4_address
+    ,[ hcloud_server.mainServer.ipv4_address
     , tls_private_key.host.public_key_openssh ]
   )
   filename        = "../gen/known_hosts"

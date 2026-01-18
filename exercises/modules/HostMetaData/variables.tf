@@ -10,11 +10,17 @@ variable "ipv4_address" {
 }
 
 variable "ipv6_address" { 
-  type = list(string)
+  type = string
   nullable = false
 }
 
 variable "location" { 
-  type = list(string)
+  type = string
   nullable = false
+}
+
+variable "volume_linuxdevice" {
+  type = string
+  nullable = true
+  default = "no volume"
 }
