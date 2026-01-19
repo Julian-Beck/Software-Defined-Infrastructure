@@ -8,7 +8,7 @@ resource "local_file" "known_hosts" {
 }
 
 resource "local_file" "ssh_script" {
-  content = templatefile("${path.module}/tpl/ssh-template.yml", {
+  content = templatefile("${path.module}/tpl/ssh-template.sh", {
     username = var.loginUsername,
     ip = var.serverNameOrIp
   })
@@ -16,7 +16,7 @@ resource "local_file" "ssh_script" {
 }
 
 resource "local_file" "scp_script" {
-  content = templatefile("${path.module}/tpl/scp-template.yml", {
+  content = templatefile("${path.module}/tpl/scp-template.sh", {
     username = var.loginUsername,
     ip = var.serverNameOrIp
   })

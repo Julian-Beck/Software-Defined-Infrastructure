@@ -75,11 +75,15 @@ resource "null_resource" "waitForProxy" {
     user     = var.devopsUsername
     host_key = tls_private_key.host.public_key_openssh
     agent    = "true"
-    host     = var.gateway_private_ip
+    host     = hcloud_server.gateway.ipv4_address
   }
+
   provisioner "remote-exec" {
-    inline=["bin/waitForProxy.sh"]
+    script = local_file.waitForProxy.filename
+    # inline=["bin/waitForProxy.sh"]
   }
+
+  depends_on = [ hcloud_server.gateway ]
 }
 
 resource "local_file" "waitForProxy" {
@@ -87,7 +91,7 @@ resource "local_file" "waitForProxy" {
      frontendPrivatenetIp = var.gateway_private_ip
      })
      filename = "bin/waitForProxy.sh"
-
+     file_permission = "755"
 }
 
 

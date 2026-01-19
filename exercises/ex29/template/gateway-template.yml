@@ -38,10 +38,11 @@ runcmd:
     echo "I'm Nginx @ $(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com) 
     created $(date -u)" >> /var/www/html/index.html
   - passwd -l root # disable root login
-  - upadtedb
+  - updatedb
   - systemctl start apt-cacher-ng  # new !!
   - systemctl enable apt-cacher-ng
   - >
     echo "PassThroughPattern: .*" >> /etc/apt-cacher-ng/acng.conf
-    echo "BindAdress: /${gateway_internal_IP}:3142" >> /etc/apt-cacher-ng/acng.conf
-  - sudo systemctl restart apt-cacher-ng
+  - >
+    echo "BindAddress: localhost ${gateway_internal_IP}" >> /etc/apt-cacher-ng/acng.conf
+  - systemctl restart apt-cacher-ng
