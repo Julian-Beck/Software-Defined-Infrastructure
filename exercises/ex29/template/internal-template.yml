@@ -1,0 +1,36 @@
+#cloud-config
+# ssh configuration
+${yamlencode( 
+  { 
+    ssh_keys = {
+      ed25519_private = host_ed25519_private
+      ed25519_public = host_ed25519_public
+    } 
+  }
+)}
+ssh_pwauth: False # disable ssh password authentication
+
+# user configuration
+users:
+  - name: ${devopsUsername} 
+    ssh_authorized_keys: 
+      - ${public_ssh_user1}
+      - ${public_ssh_user2}
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+
+# package configuration
+package_update: true
+package_upgrade: true
+package_reboot_if_required: true
+packages:
+  - btop
+  - plocate
+
+# custom command
+runcmd:
+  - passwd -l root # disable root login
+  - upadtedb
+  - touch /etc/apt/apt.conf.d/01proxy
+  - >
+   echo "Acquire::http::Proxy \"http://${gateway_internal_IP}:3142\"" >> /etc/apt/apt.conf.d/01proxy

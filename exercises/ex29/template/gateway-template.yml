@@ -1,0 +1,47 @@
+#cloud-config
+# ssh configuration
+${yamlencode( 
+  { 
+    ssh_keys = {
+      ed25519_private = host_ed25519_private
+      ed25519_public = host_ed25519_public
+    } 
+  }
+)}
+ssh_pwauth: False # disable ssh password authentication
+
+# user configuration
+users:
+  - name: ${devopsUsername} 
+    ssh_authorized_keys: 
+      - ${public_ssh_user1}
+      - ${public_ssh_user2}
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+
+# package configuration
+package_update: true
+package_upgrade: true
+package_reboot_if_required: true
+packages:
+  - nginx
+  - btop
+  - fail2ban
+  - plocate
+  - apt-cacher-ng  # new !!
+
+# custom command
+runcmd:
+  - systemctl enable nginx
+  - rm /var/www/html/*
+  - >
+    echo "I'm Nginx @ $(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com) 
+    created $(date -u)" >> /var/www/html/index.html
+  - passwd -l root # disable root login
+  - upadtedb
+  - systemctl start apt-cacher-ng  # new !!
+  - systemctl enable apt-cacher-ng
+  - >
+    echo "PassThroughPattern: .*" >> /etc/apt-cacher-ng/acng.conf
+    echo "BindAdress: /${gateway_internal_IP}:3142" >> /etc/apt-cacher-ng/acng.conf
+  - sudo systemctl restart apt-cacher-ng
