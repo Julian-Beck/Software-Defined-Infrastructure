@@ -13,7 +13,6 @@ provider "hcloud" {
   token = var.hcloud_token
 }
 
-
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser1" {
   name       = "se109"
@@ -57,18 +56,43 @@ resource "hcloud_firewall" "sshFw" {
 
 
 # Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
+resource "hcloud_server" "mainServer" {
+  name         = "main-server"
   image        =  "debian-13"
   server_type  =  "cx23"  
   user_data    = local_file.user_data.content # file(gen/cloud-template.yml)
   firewall_ids =  [hcloud_firewall.sshFw.id]
 }
 
-
-module "createSshKnownHosts" {
-  source = "../modules/SshKnownHosts"
-  loginUsername        = var.devopsUsername
-  serverNameOrIp       = hcloud_server.helloServer.ipv4_address
-  serverHostPublicKey  = tls_private_key.host.public_key_openssh
+module "HostMetaData" {
+  source       = "../modules/HostMetaData"
+  name         = hcloud_server.mainServer.name
+  ipv4_address = hcloud_server.mainServer.ipv4_address
+  ipv6_address = hcloud_server.mainServer.ipv6_address
+  location = hcloud_server.mainServer.location
 }
+
+resource "local_file" "known_hosts" {
+  content = join(" "
+    ,[ hcloud_server.mainServer.ipv4_address
+    , tls_private_key.host.public_key_openssh ]
+  )
+  filename        = "../gen/known_hosts"
+  file_permission = "644"
+}
+
+resource "local_file" "ssh_script" {
+  content = templatefile("template/ssh-template.sh", {
+    devopsUsername = var.devopsUsername,
+    ip = hcloud_server.mainServer.ipv4_address
+  })
+  filename        = "../bin/ssh.sh"
+}
+
+resource "local_file" "scp_script" {
+  content = templatefile("template/scp-template.sh", {
+    devopsUsername = var.devopsUsername,
+    ip = hcloud_server.mainServer.ipv4_address
+  })
+  filename        = "../bin/scp.sh"
+} 

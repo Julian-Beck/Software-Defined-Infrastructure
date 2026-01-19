@@ -1,15 +1,15 @@
 output "instance_public_ip" {
-    description = "It hurts when Ip"
-    value = hcloud_server.helloServer.ipv4_address
+    description = "public ipv4"
+    value = hcloud_server.mainServer.ipv4_address
     }
     
 output "instance_dataCenter" {
     description = "data_center"
-    value = hcloud_server.helloServer.datacenter
+    value = hcloud_server.mainServer.datacenter
     }
 
 output "instance_serverName" {
     description = "Name"
-    value = hcloud_server.helloServer.name
+    value = hcloud_server.mainServer.name
     }
 

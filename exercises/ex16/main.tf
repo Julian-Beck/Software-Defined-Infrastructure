@@ -57,8 +57,8 @@ resource "hcloud_firewall" "sshFw" {
 
 
 # Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
+resource "hcloud_server" "mainServer" {
+  name         = "main-server"
   image        =  "debian-13"
   server_type  =  "cx23"  
   user_data    = local_file.user_data.content # file(gen/cloud-template.yml)
@@ -67,7 +67,7 @@ resource "hcloud_server" "helloServer" {
 
 resource "local_file" "known_hosts" {
   content = join(" "
-    ,[ hcloud_server.helloServer.ipv4_address
+    ,[ hcloud_server.mainServer.ipv4_address
     , tls_private_key.host.public_key_openssh ]
   )
   filename        = "../gen/known_hosts"
@@ -77,7 +77,7 @@ resource "local_file" "known_hosts" {
 resource "local_file" "ssh_script" {
   content = templatefile("{path.module}/template/ssh-template.sh", {
     devopsUsername = var.devopsUsername,
-    ip = hcloud_server.helloServer.ipv4_address
+    ip = hcloud_server.mainServer.ipv4_address
   })
   filename        = "../bin/ssh.sh"
 }
@@ -85,7 +85,7 @@ resource "local_file" "ssh_script" {
 resource "local_file" "scp_script" {
   content = templatefile("{path.module}/template/scp-template.sh", {
     devopsUsername = var.devopsUsername,
-    ip = hcloud_server.helloServer.ipv4_address
+    ip = hcloud_server.mainServer.ipv4_address
   })
   filename        = "../bin/scp.sh"
 }

@@ -1,0 +1,9 @@
+{
+  "name": "${name}",
+  "network": {
+    "ipv4": "${ip4}",
+    "ipv6": "${ip6}"
+  },
+  "location": "${location}",
+  "volume": "${volume}"
+}
