@@ -21,10 +21,10 @@ provider "hcloud" {
 
 
 provider "acme" {
-  server_url = "https://acme-staging-v02.api.letsencrypt.org/directory"
+  # server_url = "https://acme-staging-v02.api.letsencrypt.org/directory"
 
   # Production:
-  # server_url = "https://acme-v02.api.letsencrypt.org/directory"
+  server_url = "https://acme-v02.api.letsencrypt.org/directory"
 }
 
 
@@ -36,7 +36,8 @@ resource "acme_registration" "reg" {
 resource "acme_certificate" "certificate" {
   account_key_pem           = acme_registration.reg.account_key_pem
   common_name               = "${var.dnsZone}"
-  subject_alternative_names = ["wwww.${var.dnsZone}"]
+  # www -> does not work because its blocked by "encripti"-website
+  subject_alternative_names = ["www.${var.dnsZone}", "mail.${var.dnsZone}", "${var.serverName}.${var.dnsZone}"]
       
 dns_challenge {
   provider = "rfc2136"
@@ -84,7 +85,7 @@ resource "local_file" "user_data" {
      public_ssh_user1 = hcloud_ssh_key.loginUser1.public_key
      public_ssh_user2 = hcloud_ssh_key.loginUser2.public_key
      cert_pem = acme_certificate.certificate.certificate_pem
-     private_pem = tls_private_key.host.private_key_pem
+     private_pem = acme_certificate.certificate.private_key_pem
      })
      filename = "../gen/cloud-template.yml"
 }
@@ -99,6 +100,12 @@ resource "hcloud_firewall" "sshFw" {
     protocol  = "tcp"
     port      = "22"
     source_ips = ["0.0.0.0/0", "::/0"]
+  }
+  rule {
+    direction = "in"
+    protocol  = "tcp"
+    port      = "443"
+    source_ips = ["141.62.0.0/16"]
   }
 }
 

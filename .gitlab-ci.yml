@@ -8,9 +8,23 @@
 stages:
 - test
 - secret-detection
+- build-docs
 variables:
   SECRET_DETECTION_ENABLED: 'true'
 secret_detection:
   stage: secret-detection
 include:
 - template: Security/Secret-Detection.gitlab-ci.yml
+
+image: python:3.10
+
+build-mkdocs:
+  stage: build-docs
+  script:
+    - pip install mkdocs
+    - mkdocs build --strict
+    - mv site build
+  artifacts:
+    paths:
+      - build
+

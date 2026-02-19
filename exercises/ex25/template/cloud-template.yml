@@ -13,7 +13,7 @@ ssh_pwauth: False # disable ssh password authentication
 ${yamlencode({
   write_files = [
     {
-      path        = "/etc/ssl/cert/cert.pem"
+      path        = "/etc/ssl/certs/cert.pem"
       permissions = "0600"
       content     = cert_pem
     },
@@ -33,7 +33,7 @@ server {
   listen 443 ssl default_server;
   listen [::]:443 ssl default_server;
 
-  ssl_certificate     /etc/ssl/cert/cert.pem
+  ssl_certificate     /etc/ssl/certs/cert.pem;
   ssl_certificate_key /etc/ssl/private/private.pem;
 
   root /var/www/html;
