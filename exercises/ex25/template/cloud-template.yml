@@ -1,0 +1,82 @@
+#cloud-config
+# ssh configuration
+${yamlencode( 
+  { 
+    ssh_keys = {
+      ed25519_private = host_ed25519_private
+      ed25519_public = host_ed25519_public
+    } 
+  }
+)}
+ssh_pwauth: False # disable ssh password authentication
+
+${yamlencode({
+  write_files = [
+    {
+      path        = "/etc/ssl/cert/cert.pem"
+      permissions = "0600"
+      content     = cert_pem
+    },
+    {
+      path        = "/etc/ssl/private/private.pem"
+      permissions = "0600"
+      content     = private_pem
+    },
+    {
+      path        = "/etc/nginx/sites-available/default"
+      permissions = "0644"
+      content     = <<-EOT
+server {
+  listen 80 default_server;
+  listen [::]:80 default_server;
+
+  listen 443 ssl default_server;
+  listen [::]:443 ssl default_server;
+
+  ssl_certificate     /etc/ssl/cert/cert.pem
+  ssl_certificate_key /etc/ssl/private/private.pem;
+
+  root /var/www/html;
+
+  index index.html index.htm index.nginx-debian.html;
+
+  server_name _;
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+}
+EOT
+    }
+  ]
+})}
+
+
+# user configuration
+users:
+  - name: ${devopsUsername} 
+    ssh_authorized_keys: 
+      - ${public_ssh_user1}
+      - ${public_ssh_user2}
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+
+# package configuration
+package_update: true
+package_upgrade: true
+package_reboot_if_required: true
+packages:
+  - nginx
+  - btop
+  - fail2ban
+  - plocate
+
+# custom command
+runcmd:
+  - systemctl enable nginx
+  - rm /var/www/html/*
+  - >
+    echo "I'm Nginx @ $(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com) 
+    created $(date -u)" >> /var/www/html/index.html
+  - passwd -l root # disable root login
+  - updatedb
