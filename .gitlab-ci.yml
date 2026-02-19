@@ -22,6 +22,7 @@ build-mkdocs:
   stage: build-docs
   script:
     - pip install mkdocs
+    - cd docu
     - mkdocs build --strict
     - mv site build
   artifacts:
