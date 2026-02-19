@@ -31,3 +31,19 @@ resource "dns_a_record_set" "helloRecord" {
   addresses = [var.serverIp]
   ttl = 10
 }
+
+resource "dns_a_record_set" "helloA" {
+  zone = "${var.dnsZone}." # The dot matters!
+  addresses = [var.serverIp]
+  ttl = 10
+}
+
+resource "dns_cname_record" "helloCname" {
+  count = length(var.serverAliases)
+  
+  zone = "${var.dnsZone}." # The dot matters!
+
+  name = var.serverAliases[count.index] # loop through all alias names
+  cname = "${var.serverName}.${var.dnsZone}."
+  ttl = 10
+}
