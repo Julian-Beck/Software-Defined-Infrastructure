@@ -35,13 +35,12 @@ deploy-docs:
     - apk add --no-cache lftp ca-certificates
   script:
     - |
-      lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" <<EOF
-      set ftp:ssl-force true
-      set ftp:ssl-protect-data true
-      set ssl:verify-certificate no
-      mirror -R --delete --verbose docu/site/ .
-      quit
-      EOF
+      lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "
+      set ftp:ssl-force true;
+      set ftp:ssl-protect-data true;
+      set ssl:verify-certificate no;
+      mirror -R --delete --verbose docu/site/ .;
+      quit;"
   only:
     changes:
       - docu/docs/**/*
