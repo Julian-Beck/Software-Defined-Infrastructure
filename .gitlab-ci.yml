@@ -36,3 +36,12 @@ test_ssh:
   script:
     - ssh -V
     - nc -zv $SSH_HOST 22
+
+test_ftp:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh
+  script:
+  - apk add --no-cache busybox-extras
+  - telnet $FTP_HOST 21
