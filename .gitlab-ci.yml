@@ -26,7 +26,7 @@ build-docs:
     - mkdocs build
   artifacts:
     paths:
-      - site/
+      - docu/site/
 
 deploy-docs:
   stage: deploy
@@ -39,7 +39,7 @@ deploy-docs:
       set ftp:ssl-force true
       set ftp:ssl-protect-data true
       set ssl:verify-certificate true
-      mirror -R --delete --verbose site/ .
+      mirror -R --delete --verbose docu/site/ .
       quit
       EOF
   only:
