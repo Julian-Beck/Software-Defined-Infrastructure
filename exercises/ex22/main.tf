@@ -25,23 +25,23 @@ provider "dns" {
   }
 }
 
-resource "dns_a_record_set" "helloRecord" {
+resource "dns_a_record_set" "MainRecord" {
   zone = "${var.dnsZone}." # The dot matters!
   name = var.serverName
   addresses = [var.serverIp]
   ttl = 10
 }
 
-resource "dns_a_record_set" "helloA" {
-  zone = "${var.dnsZone}." # The dot matters!
+resource "dns_a_record_set" "BaseRecord" {
+  zone = "${var.dnsZone}." 
   addresses = [var.serverIp]
   ttl = 10
 }
 
-resource "dns_cname_record" "helloCname" {
+resource "dns_cname_record" "AliasCnames" {
   count = length(var.serverAliases)
   
-  zone = "${var.dnsZone}." # The dot matters!
+  zone = "${var.dnsZone}." 
 
   name = var.serverAliases[count.index] # loop through all alias names
   cname = "${var.serverName}.${var.dnsZone}."
