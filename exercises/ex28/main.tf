@@ -23,7 +23,7 @@ resource "hcloud_ssh_key" "loginUser1" {
 #SSH-Key:
 resource "hcloud_ssh_key" "loginUser2" {
   name       = "jb321"
-  public_key = file("../ssh/id_ed25519_gitlab.pub")
+  public_key = file("../ssh/id_ed25519_infra.pub")
 }
 
 #private SSH-Key Server
@@ -76,7 +76,6 @@ resource "hcloud_server" "intern" {
 # primary ip!! necessary for second server "gateway"
 resource "hcloud_primary_ip" "main" {
   name        = "primary_ip_test"
-  #location    = "hel1"
   type          = "ipv4"
   assignee_type = "server"
   assignee_id = hcloud_server.gateway.id
@@ -112,15 +111,9 @@ resource "hcloud_network_subnet" "privateSubnet" {
   ip_range     = "10.0.1.0/24"
 }
 
-resource "hcloud_network_route" "gateway"{
-  network_id = hcloud_network.privateNet.id
-  destination = "0.0.0.0/0"
-  gateway = "10.0.1.20"
-}
-
 module "createSshKnownHosts" {
   source = "../modules/SshKnownHosts"
   loginUsername        = var.devopsUsername
-  serverNameOrIp       = hcloud_server.intern.ipv4_address
+  serverNameOrIp       = hcloud_primary_ip.main.ip_address
   serverHostPublicKey  = tls_private_key.host.public_key_openssh
 }
