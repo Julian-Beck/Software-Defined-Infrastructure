@@ -31,6 +31,5 @@ packages:
 runcmd:
   - passwd -l root # disable root login
   - upadtedb
-  - touch /etc/apt/apt.conf.d/01proxy
   - >
    echo "Acquire::http::Proxy \"http://${gateway_internal_IP}:3142\";" >> /etc/apt/apt.conf.d/01proxy

@@ -32,5 +32,7 @@ nav:
     - Subnetting (28 & 29):
       - exercies28: Exercises/Ex28.md
       - exercies29: Exercises/Ex29.md
-  - Known issues: known_issues.md
+  - Known issues:
+    - Error - Timeout with remote-exec: known_issues/remote-exec_timeout.md
+    - Error - Seperate IP resource: known_issues/seperate_ip_error.md
   - Glossar: glossar.md

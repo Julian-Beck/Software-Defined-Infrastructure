@@ -76,11 +76,11 @@ resource "null_resource" "waitForProxy" {
     host_key = tls_private_key.host.public_key_openssh
     agent    = "true"
     host     = hcloud_server.gateway.ipv4_address
+    timeout = "10min"
   }
 
   provisioner "remote-exec" {
     script = local_file.waitForProxy.filename
-    # inline=["bin/waitForProxy.sh"]
   }
 
   depends_on = [ hcloud_server.gateway ]
@@ -117,14 +117,6 @@ resource "hcloud_server" "intern" {
   }
 }
 
-# # primary ip!! necessary for second server "gateway"
-# resource "hcloud_primary_ip" "gateway" {
-#   name        = "primary_ip_test"
-#   #location    = "hel1"
-#   type          = "ipv4"
-#   assignee_type = "server"
-#   auto_delete   = true
-# }
 
 # gateway server 
 resource "hcloud_server" "gateway" {
@@ -169,6 +161,6 @@ resource "hcloud_network_route" "gateway"{
 module "createSshKnownHosts" {
   source = "../modules/SshKnownHosts"
   loginUsername        = var.devopsUsername
-  serverNameOrIp       = hcloud_server.intern.ipv4_address
+  serverNameOrIp       = hcloud_server.gateway.ipv4_address
   serverHostPublicKey  = tls_private_key.host.public_key_openssh
 }
