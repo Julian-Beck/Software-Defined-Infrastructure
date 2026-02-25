@@ -79,14 +79,14 @@ provider "dns" {
 }
 
 resource "dns_a_record_set" "MainRecord" {
-  zone = "${var.dnsZone}." # The dot matters!
+  zone = "${var.dnsZone}." 
   name = var.serverName
   addresses = [hcloud_server.mainServer.ipv4_address]
   ttl = 10
 }
 
 resource "dns_a_record_set" "BaseRecord" {
-  zone = "${var.dnsZone}." # The dot matters!
+  zone = "${var.dnsZone}."
   addresses = [hcloud_server.mainServer.ipv4_address]
   ttl = 10
 }
@@ -94,7 +94,7 @@ resource "dns_a_record_set" "BaseRecord" {
 resource "dns_cname_record" "AliasCnames" {
   count = length(var.serverAliases)
   
-  zone = "${var.dnsZone}." # The dot matters!
+  zone = "${var.dnsZone}."
 
   name = var.serverAliases[count.index] # loop through all alias names
   cname = "${var.serverName}.${var.dnsZone}."
