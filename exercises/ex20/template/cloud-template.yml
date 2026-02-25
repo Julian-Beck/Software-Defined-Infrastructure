@@ -40,4 +40,6 @@ runcmd:
   - upadtedb
   - udevadm trigger -c add -s block -p ID_VENDOR=HC --verbose -p ID_MODEL=Volume
   - mkdir /${volumename}
-  - echo ${device} /${volumename} xfs rw,defaults 0 2 >> /etc/fstab
+  - "echo '${device} /${volumename} xfs rw,defaults 0 2' >> /etc/fstab"
+  - systemctl daemon-reload
+  - mount -a
