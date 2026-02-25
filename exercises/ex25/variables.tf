@@ -8,11 +8,6 @@ variable "dns_secret" {
   sensitive = true
 }
 
-variable "devopsUsername" {
-  type = string
-  default = "devops"
-}
-
 variable "dnsZone" {
   nullable = false
   sensitive = true
@@ -23,7 +18,3 @@ variable "serverName" {
   sensitive = true
 }
 
-variable "serverAliases" {
-  nullable = false
-  sensitive = true
-}
