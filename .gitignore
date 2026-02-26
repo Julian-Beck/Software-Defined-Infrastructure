@@ -4,6 +4,8 @@ bin
 
 site
 
+.idea
+
 # Local .terraform directories
 .terraform/
 
