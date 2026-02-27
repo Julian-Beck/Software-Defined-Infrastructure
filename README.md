@@ -88,10 +88,18 @@ Important secrets:
 Since Terraform uses these secret keys to authenticate itself to various providers, we need a secure place to store these keys so Terraform can access them without accidentally pushing them to the repository.
 
 There are three approaches to this:
- 1. Copy secrets inside the file `exercises/env.template` (must be added to `.gitignore`!):
+ 1. Copy secrets inside the file `exercises/env.secrets`:
     ```bash
     export TF_VAR_hcloud_token=add_your_provider_token
     export TF_VAR_dns_secret=add_your_ds_server_secret
+    ```
+    Remember to always "source" the secrets when opening a new shell:
+    ```
+    source env.secrets
+
+    # or more likely if you already are inside a directory of an exercise:
+
+    source ../env.secrets
     ```
  2. Export the secrets as environment variables by executing these commands in the shell (for every shell session)
     ```bash

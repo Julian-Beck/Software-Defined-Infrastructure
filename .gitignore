@@ -7,10 +7,11 @@ site
 .idea
 
 # Terraform secrets
-env.template
+env.secrets
 
 # Local .terraform directories
 .terraform/
+*.lock.hcl
 
 # .tfstate files
 *.tfstate
