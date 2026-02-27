@@ -87,7 +87,7 @@ provider "dns" {
 resource "dns_a_record_set" "MainRecord" {
   count = var.serverCount
 
-  zone = "${var.dnsZone}." # The dot matters!
+  zone = "${var.dnsZone}."
   name = hcloud_server.mainServer[count.index].name
   addresses = [hcloud_server.mainServer[count.index].ipv4_address]
   ttl = 10
