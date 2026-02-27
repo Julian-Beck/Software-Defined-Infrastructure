@@ -74,5 +74,3 @@ resource "local_file" "public_key_ssh" {
   content = tls_private_key.host.public_key_openssh
   filename = "${path.module}/gen/ssh_key.pub"
 }
-
-# dns not necessary? -> next exercise

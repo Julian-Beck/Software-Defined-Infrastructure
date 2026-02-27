@@ -1,4 +1,4 @@
-site_name: My Docs
+site_name: infra-tastic
 
 theme:
   name: mkdocs
@@ -9,31 +9,31 @@ nav:
   - Home: index.md
   - Exercises:
     - First steps (13 & 14):
-      - exercies13: Exercises/Ex13.md
-      - exercies14: Exercises/Ex14.md
+      - "13: Creating a base system": Exercises/Ex13.md
+      - "14: Automatic Nginx installation": Exercises/Ex14.md
     - Cloud init (15 & 16):
-      - exercies15: Exercises/Ex15.md
-      - exercies16: Exercises/Ex16.md
+      - "15: Adding CLoud-init": Exercises/Ex15.md
+      - "16: Solving the 'known_host' quirk": Exercises/Ex16.md
     - Modules (17 & 18):
-      - exercies17: Exercises/Ex17.md
-      - exercies18: Exercises/Ex18.md
+      - "17: Module 'HostMetaData'": Exercises/Ex17.md
+      - "18: Refactor ex16 to module 'SshKnownHosts'": Exercises/Ex18.md
     - Volumes (19 & 20):
-      - exercies19: Exercises/Ex19.md
-      - exercies20: Exercises/Ex20.md
+      - "19: Partitions and mounting": Exercises/Ex19.md
+      - "20: Mounting on custom name": Exercises/Ex20.md
     - DNS (21, 22 & 23): 
-      - exercies21: Exercises/Ex21.md
-      - exercies22: Exercises/Ex22.md
-      - exercise23: Exercises/Ex23.md
+      - "21: Register A record manually": Exercises/Ex21.md
+      - "22: Automatic A record registration": Exercises/Ex22.md
+      - "23: Create host with registered A record": Exercises/Ex23.md
     - Count (24):
-      - exercies24: Exercises/Ex24.md
+      - "24: Create multiple servers": Exercises/Ex24.md
     - Certificates (25, 26 & 27):
-      - exercies25: Exercises/Ex25.md
-      - exercies26: Exercises/Ex26.md
-      - exercies27: Exercises/Ex27.md
+      - "25: Creating a web certificate": Exercises/Ex25.md
+      - "26: Setup Nginx with valid HTTPS on host": Exercises/Ex26.md
+      - "27: Combine certificate (ex25) with host (ex26) in one setup": Exercises/Ex27.md
     - Subnetting (28 & 29):
-      - exercies28: Exercises/Ex28.md
-      - exercies29: Exercises/Ex29.md
+      - "28: Creating a subnet": Exercises/Ex28.md
+      - "29: Installing an application level gateway": Exercises/Ex29.md
   - Known issues:
-    - Error - Timeout with remote-exec: known_issues/remote-exec_timeout.md
-    - Error - Seperate IP resource: known_issues/seperate_ip_error.md
+    - Error - Timeout with remote-exec: challenges_issues/remote-exec_timeout.md
+    - Error - Seperate IP resource: challenges_issues/seperate_ip-error.md
   - Glossary: glossary.md

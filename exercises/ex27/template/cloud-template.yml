@@ -58,6 +58,7 @@ users:
     ssh_authorized_keys: 
       - ${public_ssh_user1}
       - ${public_ssh_user2}
+      - ${public_ssh_user3}
     shell: /bin/bash
     sudo: ['ALL=(ALL) NOPASSWD:ALL']
 

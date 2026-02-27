@@ -13,17 +13,22 @@ provider "hcloud" {
   token = var.hcloud_token
 }
 
-#SSH-Key:
-resource "hcloud_ssh_key" "loginUser1" {
+#SSH-Keys:
+resource "hcloud_ssh_key" "loginUserSonja" {
   name       = "se109@hdm-stuttgart.de"
-  public_key = file("../ssh/id_ed25519.pub")
+  public_key = file("../ssh/id_ed25519_sonja.pub")
 }
 
-#SSH-Key:
-resource "hcloud_ssh_key" "loginUser2" {
+resource "hcloud_ssh_key" "loginUserJulian" {
   name       = "jb321@hdm-stuttgart.de"
-  public_key = file("../ssh/id_ed25519_infra.pub")
+  public_key = file("../ssh/id_ed25519_julian.pub")
 }
+
+resource "hcloud_ssh_key" "loginUserGoik" {
+  name       = "goik@hdm-stuttgart.de"
+  public_key = file("../ssh/id_ed25519_goik.pub")
+}
+
 
 #Firewall:
 resource "hcloud_firewall" "sshFw" {
@@ -43,5 +48,5 @@ resource "hcloud_server" "mainServer" {
   server_type  =  "cx23"  
   user_data    = file("init.sh") #Automatic Nginx Instalation"
   firewall_ids =  [hcloud_firewall.sshFw.id]
-  ssh_keys = [hcloud_ssh_key.loginUser1.id, hcloud_ssh_key.loginUser2.id]
+  ssh_keys = [hcloud_ssh_key.loginUserSonja.id, hcloud_ssh_key.loginUserJulian.id, hcloud_ssh_key.loginUserGoik.id]
 }

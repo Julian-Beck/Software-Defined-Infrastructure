@@ -6,6 +6,9 @@ site
 
 .idea
 
+# Terraform secrets
+env.template
+
 # Local .terraform directories
 .terraform/
 

@@ -24,16 +24,20 @@ locals {
   publicSsh = file("${local.basePath}/ssh_key.pub")
 }
 
-#SSH-Key:
-resource "hcloud_ssh_key" "loginUser1" {
-  name       = "se109"
-  public_key = file("../ssh/id_ed25519.pub")
+#SSH-Keys:
+resource "hcloud_ssh_key" "loginUserSonja" {
+  name       = "se109@hdm-stuttgart.de"
+  public_key = file("../ssh/id_ed25519_sonja.pub")
 }
 
-#SSH-Key:
-resource "hcloud_ssh_key" "loginUser2" {
-  name       = "jb321"
-  public_key = file("../ssh/id_ed25519_infra.pub")
+resource "hcloud_ssh_key" "loginUserJulian" {
+  name       = "jb321@hdm-stuttgart.de"
+  public_key = file("../ssh/id_ed25519_julian.pub")
+}
+
+resource "hcloud_ssh_key" "loginUserGoik" {
+  name       = "goik@hdm-stuttgart.de"
+  public_key = file("../ssh/id_ed25519_goik.pub")
 }
 
 resource "local_file" "user_data" {
@@ -41,8 +45,9 @@ resource "local_file" "user_data" {
      host_ed25519_private = local.privateSsh
      host_ed25519_public  = local.publicSsh
      devopsUsername       = var.devopsUsername
-     public_ssh_user1 = hcloud_ssh_key.loginUser1.public_key
-     public_ssh_user2 = hcloud_ssh_key.loginUser2.public_key
+     public_ssh_user1 = hcloud_ssh_key.loginUserSonja.public_key
+     public_ssh_user2 = hcloud_ssh_key.loginUserJulian.public_key
+     public_ssh_user3 = hcloud_ssh_key.loginUserGoik.public_key
      cert_pem = local.certificatePem
      private_pem = local.privatePem
      })

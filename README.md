@@ -148,9 +148,9 @@ mkdocs serve # opens local webserver on port 8000
     │   │   │   ├── ...
     │   │   │   └── Ex29.md
     │   │   │   
-    │   │   ├── known_issues
+    │   │   ├── challenges_issues
     │   │   |   ├── remote-exec_timeout.md
-    │   │   |   └── seperate_ip_error.md
+    │   │   |   └── seperate_ip-error.md
     │   │   |   
     │   │   ├── glossary.md
     │   │   └── index.md

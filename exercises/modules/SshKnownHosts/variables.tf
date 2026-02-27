@@ -4,12 +4,10 @@ variable "loginUsername" {
 }
 
 variable "serverNameOrIp" {
-    #type = string
     nullable = false
 }
 
 variable "serverHostPublicKey" {
-    #type = string
     nullable = false
 }
 
