@@ -1,93 +1,167 @@
+<div align="center">
+
 # infra-tastic
 
+Welcome to our SDI (WS25) repository
+
+<div style="display:flex; justify-content: center;">
+<a href="https://developer.hashicorp.com/terraform">
+<img src="docu/img/terraform_logo.png" alt="Terraform logo" title="Terraform logo" height="100" style="border-radius: 1rem; margin: 0.5rem;"/> 
+</a>
+
+<a href="https://www.hetzner.com/cloud/">
+<img src="docu/img/hetzner_logo.webp" alt="Hetzner logo" title="Hetzner logo" height="100" style="border-radius: 1rem; margin: 0.5rem;"/> 
+</a>
+</div>
+
+Group 8 members:
+
+[![Member-se109](https://img.shields.io/badge/Sonja_Ebel-se109-blue)](https://gitlab.mi.hdm-stuttgart.de/users/se109/)
+[![Member-jb321](https://img.shields.io/badge/Julian_Beck-jb321-blue)](https://gitlab.mi.hdm-stuttgart.de/users/jb321/)
+
+</div>
+
+## Table of Contents
+
+1. [Introduction](#introduction)
+2. [Requirements - Installation](#requirements---installation)
+3. [Usage](#usage)
+4. [Project layout](#project-layout)
+
+## Introduction
+Throughout this course, we completed a series of 29 exercises to demonstrate practical skills in cloud infrastructure management. The exercises were solved using the [course slides](https://medieninformatik.cloud/sdi.html) and also external resources, including the [official Terraform documentation](https://developer.hashicorp.com/terraform/docs), community forums, and technical blog articles.
+
+**The solutions to the exercises are [here](https://gitlab.mi.hdm-stuttgart.de/jb321/infra-tastic/-/tree/main/exercises)** (it is recommended to clone the repository)
+
+Additionally, a part of the course assignment was to document the procedure starting from exercise number 13.
+
+**The documentation is publicly hosted [here](https://infra.julianeliasbeck.de)**
+
+## Requirements - Installation
+ - [ ] [Terraform installation](#terraform-installation)
+ - [ ] [SSH installation](#)
+ - [ ] [Register to Hetzner and create API key](#register-to-hetzner-and-create-api-key)
+ - [ ] [Export secrets to environment variables](#export-secrets-to-environment-variables)
+
+### Terraform installation [[Official installation Guide](https://developer.hashicorp.com/terraform/install)]
+ - Linux:
+    - Ubuntu:
+        ```bash
+        wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+        echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+        sudo apt update && sudo apt install terraform
+        ```
+    - Fedora:
+        ```bash
+        wget -O- https://rpm.releases.hashicorp.com/fedora/hashicorp.repo | sudo tee /etc/yum.repos.d/hashicorp.repo
+        sudo yum list available | grep hashicorp
+        sudo dnf -y install terraform
+        ```
+    - [Download and install binary](https://developer.hashicorp.com/terraform/install#linux)
+- Windows:
+    - [Download and install binary](https://developer.hashicorp.com/terraform/install#windows)
+
+### SSH installation
+ - Linux:
+    - Ubuntu:
+        ```bash
+        sudo apt install openssh-client
+        ```
+    - Fedora:
+        ```bash
+        sudo dnf install openssh-client
+        ```
+- [Windows 11 Installation Guide](https://geekrewind.com/how-to-install-openssh-client-in-windows-11/)
+
+### Register to Hetzner and create API key
+ 1. Register on Hetzner:
+   - To avoid linking any information regarding payment method to the account select 'PayPal'
+ 2. Create an API key for a Project by clicking: `<your Project>` > `security` > `API tokens` > `Generate API token`
+ 3. Save the API key in a secure location!
+
+### Export secrets to environment variables
+Important secrets:
+ - API key from Hetzner [[only with sufficient authorization](https://console.hetzner.com/projects/10372312/security/tokens)]
+ - Secret from HDM's DNS server [[only with sufficient authorization](https://moodle.hdm-stuttgart.de/pluginfile.php/610375/mod_folder/content/0/g8.txt?forcedownload=1)]
 
 
-## Getting started
+Since Terraform uses these secret keys to authenticate itself to various providers, we need a secure place to store these keys so Terraform can access them without accidentally pushing them to the repository.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.mi.hdm-stuttgart.de/jb321/infra-tastic.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.mi.hdm-stuttgart.de/jb321/infra-tastic/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+There are three approaches to this:
+ 1. Copy secrets inside the file `exercises/env.template` (must be added to `.gitignore`!):
+    ```bash
+    export TF_VAR_hcloud_token=add_your_provider_token
+    export TF_VAR_dns_secret=add_your_ds_server_secret
+    ```
+ 2. Export the secrets as environment variables by executing these commands in the shell (for every shell session)
+    ```bash
+    export TF_VAR_hcloud_token=add_your_provider_token
+    export TF_VAR_dns_secret=add_your_ds_server_secret
+    ```
+ 3. Adding these lines into your shell script (.bashrc, .zshrc or similar):
+    ```bash
+    export TF_VAR_hcloud_token=add_your_provider_token
+    export TF_VAR_dns_secret=add_your_ds_server_secret
+    ```
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Terraform exercises
+It is recommended to clone this [repository](https://gitlab.mi.hdm-stuttgart.de/jb321/infra-tastic) locally by downloading it as a `.zip` or by executing the following command in the terminal:
+```bash
+# via SSH
+git clone git@gitlab.mi.hdm-stuttgart.de:jb321/infra-tastic.git
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+# or via HTTPS
+git clone https://gitlab.mi.hdm-stuttgart.de/jb321/infra-tastic.git
+```
+To deploy a Terraform setup, first change the directory to the respective exercise:
+```bash
+cd exercises/ex<number of desired exercise (13-29)>
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+To start the deployment, first initialize the Terraform project and then apply the configuration:
+```bash
+terraform init
+terraform apply 
+```
+When executing `terraform apply` it is always necessary to confirm with `yes` in the console.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Documentation (mkdocs)
+The documentation is publicly hosted [here](https://infra.julianeliasbeck.de).
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+But it can also be hosted or build locally like this:
+```bash
+cd docu
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+mkdocs build # builds http files into build/ directory
+mkdocs serve # opens local webserver on port 8000
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Project layout
 
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+    infra-tastic
+    │
+    ├── docu
+    │   ├── docs
+    │   │   ├── Exercises
+    │   │   │   ├── Ex13.md
+    │   │   │   ├── ...
+    │   │   │   └── Ex29.md
+    │   │   │   
+    │   │   ├── known_issues
+    │   │   |   ├── remote-exec_timeout.md
+    │   │   |   └── seperate_ip_error.md
+    │   │   |   
+    │   │   ├── glossary.md
+    │   │   └── index.md
+    │   │
+    │   └── mkdocs.yml
+    │
+    ├── exercises
+    │   ├── ex13
+    │   ├── ...
+    │   ├── ex29
+    │   ├── modules
+    │   └── ssh
+    │   
+    └── README.md
