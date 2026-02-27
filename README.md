@@ -5,13 +5,8 @@
 Welcome to our SDI (WS25) repository
 
 <div style="display:flex; justify-content: center;">
-<a href="https://developer.hashicorp.com/terraform">
-<img src="docu/img/terraform_logo.png" alt="Terraform logo" title="Terraform logo" height="100" style="border-radius: 1rem; margin: 0.5rem;"/> 
-</a>
-
-<a href="https://www.hetzner.com/cloud/">
-<img src="docu/img/hetzner_logo.webp" alt="Hetzner logo" title="Hetzner logo" height="100" style="border-radius: 1rem; margin: 0.5rem;"/> 
-</a>
+[![Terraform logo](docu/img/terraform_logo.png){height=100}](https://developer.hashicorp.com/terraform)
+[![Hetzner logo](docu/img/hetzner_logo.webp){height=100}](https://www.hetzner.com/cloud/)
 </div>
 
 Group 8 members:

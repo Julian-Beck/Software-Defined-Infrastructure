@@ -35,5 +35,5 @@ nav:
       - "29: Installing an application level gateway": Exercises/Ex29.md
   - Known issues:
     - Error - Timeout with remote-exec: challenges_issues/remote-exec_timeout.md
-    - Error - Seperate IP resource: challenges_issues/seperate_ip-error.md
+    - Error - Seperate IP resource: challenges_issues/seperate-ip_error.md
   - Glossary: glossary.md
