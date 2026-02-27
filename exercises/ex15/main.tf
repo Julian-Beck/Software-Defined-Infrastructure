@@ -39,7 +39,7 @@ resource "local_file" "user_data" {
      public_ssh_user1 = hcloud_ssh_key.loginUser1.public_key
      public_ssh_user2 = hcloud_ssh_key.loginUser2.public_key
      })
-     filename = "../gen/cloud-template.yml"
+     filename = "./gen/cloud-template.yml"
 }
 
 
@@ -70,6 +70,6 @@ resource "local_file" "known_hosts" {
     ,[ hcloud_server.mainServer.ipv4_address
     , tls_private_key.host.public_key_openssh ]
   )
-  filename        = "../gen/known_hosts"
+  filename        = "./gen/known_hosts"
   file_permission = "644"
 }
