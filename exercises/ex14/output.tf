@@ -3,11 +3,11 @@ output "instance_public_ip" {
     value = hcloud_server.mainServer.ipv4_address
     }
     
-output "instance_dataCenter" {
-    description = "data_center"
-    value = hcloud_server.mainServer.datacenter
+output "instance_location" {
+    description = "location"
+    value = hcloud_server.mainServer.location
     }
-
+    
 output "instance_serverName" {
     description = "Name"
     value = hcloud_server.mainServer.name

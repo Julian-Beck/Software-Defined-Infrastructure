@@ -37,7 +37,15 @@ runcmd:
   - >
     echo "I'm Nginx @ $(dig -4 TXT +short o-o.myaddr.l.google.com @ns1.google.com) 
     created $(date -u)" >> /var/www/html/index.html
+  - >
+    echo "[sshd] \n
+    backend=systemd \n
+    enabled = true \n
+    port = ssh \n
+    filter = sshd \n
+    logpath = /var/log/auth.log \n
+    maxretry = 3" >> /etc/fail2ban/jail.local
   - passwd -l root # disable root login
-  - upadtedb
+  - updatedb
   - systemctl daemon-reload 
   - mount -a

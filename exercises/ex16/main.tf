@@ -75,7 +75,7 @@ resource "local_file" "known_hosts" {
     ,[ hcloud_server.mainServer.ipv4_address
     , tls_private_key.host.public_key_openssh ]
   )
-  filename        = "../gen/known_hosts"
+  filename        = "./gen/known_hosts"
   file_permission = "644"
 }
 
@@ -84,7 +84,7 @@ resource "local_file" "ssh_script" {
     devopsUsername = var.devopsUsername,
     ip = hcloud_server.mainServer.ipv4_address
   })
-  filename        = "../bin/ssh.sh"
+  filename        = "./bin/ssh.sh"
 }
 
 resource "local_file" "scp_script" {
@@ -92,5 +92,5 @@ resource "local_file" "scp_script" {
     devopsUsername = var.devopsUsername,
     ip = hcloud_server.mainServer.ipv4_address
   })
-  filename        = "../bin/scp.sh"
+  filename        = "./bin/scp.sh"
 }
