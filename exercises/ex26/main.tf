@@ -51,7 +51,7 @@ resource "local_file" "user_data" {
      cert_pem = local.certificatePem
      private_pem = local.privatePem
      })
-     filename = "../gen/cloud-template.yml"
+     filename = "./gen/cloud-template.yml"
 }
 
 

@@ -51,7 +51,7 @@ resource "local_file" "user_data" {
      public_ssh_user2 = hcloud_ssh_key.loginUserJulian.public_key
      public_ssh_user3 = hcloud_ssh_key.loginUserGoik.public_key
      })
-     filename = "../gen/cloud-template${count.index}.yml"
+     filename = "./gen/cloud-template${count.index}.yml"
 }
 
 

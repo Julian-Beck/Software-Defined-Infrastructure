@@ -92,7 +92,7 @@ resource "local_file" "user_data" {
      cert_pem = acme_certificate.certificate.certificate_pem
      private_pem = acme_certificate.certificate.private_key_pem
      })
-     filename = "../gen/cloud-template.yml"
+     filename = "./gen/cloud-template.yml"
 }
 
 
