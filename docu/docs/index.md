@@ -31,6 +31,5 @@ Documentation of SDI (WS25) by group 8 (se109 & jb321)
   - Challenges and Issues:
     - [[Open] - Timeout with remote-exec](challenges_issues/remote-exec_timeout.md)
     - [[Solved (kinda)] - Seperate IP resource](challenges_issues/seperate-ip_error.md)
-  - [Glossary](glossary_table.md)
-  - [Glossary (anchored)](glossary_anchor.md)
+  - [Glossary](glossary_anchor.md)
 

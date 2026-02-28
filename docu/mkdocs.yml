@@ -36,5 +36,4 @@ nav:
   - Known issues:
     - Error - Timeout with remote-exec: challenges_issues/remote-exec_timeout.md
     - Error - Seperate IP resource: challenges_issues/seperate-ip_error.md
-  - Glossary: glossary_table.md
-  - Glossary (anchored): glossary_anchor.md
+  - Glossary: glossary_anchor.md

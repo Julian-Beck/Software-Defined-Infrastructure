@@ -11,12 +11,12 @@ A **VM** (**V**irtual **M**achine) is a virtual and isolated machine that runs i
 ---
 
 ### SSH
-**SSH** (**S**ecure **SH**ell) is a network protocol with secure encryption. It can be used for remote login and command-line execution. SSH is also used in other tools like SCP (**S**ecure **C**opy **P**rotocol) or SFTP (**S**ecure **F**ile **T**ransfer **P**rotocol).
+**[SSH](#ssh)** (**S**ecure **SH**ell) is a network protocol with secure encryption. It can be used for remote login and command-line execution. [SSH](#ssh) is also used in other tools like SCP (**S**ecure **C**opy **P**rotocol) or SFTP (**S**ecure **F**ile **T**ransfer **P**rotocol).
 
 ---
 
 ### private/public key
-A SSH key famously consists of a **private key** and a **public key**. The private key is securely stored and used for decrypting data, while the public key is widely shared and used for encrypting data. By registering our public key as an `authorized key` on the SSH server, we can use it to authenticate our device when trying to connect.
+A [SSH](#ssh) key famously consists of a **private key** and a **public key**. The private key is securely stored and used for decrypting data, while the public key is widely shared and used for encrypting data. By registering our public key as an `authorized key` on the [SSH](#ssh) server, we can use it to authenticate our device when trying to connect.
 
 ---
 
@@ -71,12 +71,12 @@ An **API token** is a "password-like" string that is used to authenticate yourse
 ---
 
 ### `known_hosts` file
-A **`known_hosts` file** is a file that contains a list of IP addresses linked to public SSH keys. If SSH connects to an unknown host, the user is asked if they want to add the associated public key to the `known_hosts` file. In future SSH connections this server is automatically trusted (if the saved public key matches). This also helps to prevent MITM (**M**an-**I**n-**T**he-**M**iddle) attacks since the attacker cannot fake the private key signature of the trusted server.
+A **`known_hosts` file** is a file that contains a list of IP addresses linked to public [SSH](#ssh) keys. If [SSH](#ssh) connects to an unknown host, the user is asked if they want to add the associated public key to the `known_hosts` file. In future [SSH](#ssh) connections this server is automatically trusted (if the saved public key matches). This also helps to prevent MITM (**M**an-**I**n-**T**he-**M**iddle) attacks since the attacker cannot fake the private key signature of the trusted server.
 
 ---
 
 ### Volume
-t- A **volume** is a data storage in the (Hetzner) cloud. It has a defined format and size.
+- A **volume** is a data storage in the (Hetzner) cloud. It has a defined format and size.
 
 ---
 
