@@ -7,7 +7,7 @@ Documentation of SDI (WS25) by group 8 (se109 & jb321)
         - [13: Creating a base system](Exercises/Ex13.md)
         - [14: Automatic Nginx installation](Exercises/Ex14.md)
     - Cloud init (15 & 16):
-        - [15: Adding CLoud-init](Exercises/Ex15.md)
+        - [15: Adding Cloud-init](Exercises/Ex15.md)
         - [16: Solving the 'known_host' quirk](Exercises/Ex16.md)
     - Modules (17 & 18):
         - [17: Module 'HostMetaData'](Exercises/Ex17.md)
@@ -31,5 +31,6 @@ Documentation of SDI (WS25) by group 8 (se109 & jb321)
   - Challenges and Issues:
     - [[Open] - Timeout with remote-exec](challenges_issues/remote-exec_timeout.md)
     - [[Solved (kinda)] - Seperate IP resource](challenges_issues/seperate-ip_error.md)
-  - [Glossary](glossary.md)
+  - [Glossary](glossary_table.md)
+  - [Glossary (anchored)](glossary_anchor.md)
 

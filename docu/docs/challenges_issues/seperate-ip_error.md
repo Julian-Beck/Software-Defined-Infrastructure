@@ -1,5 +1,4 @@
-# Known issues
-
+# Issues
 ## Error when creating public IP separate from host
 ### Problem:
 There are two approaches for creating the public IP address separately from the host:  
@@ -14,9 +13,9 @@ resource "hcloud_server" "server" {
 ```  
 When creating an IP address independently, the IP resource is forced to set one of these arguments: `location`, `datacenter`, or `assignee_id`, because an IP address cannot just be created → it needs to be located at the same location as the server to be assignable.  
 But NONE of these arguments actually works:
-    - `datacenter` is deprecated and no longer works
-    - `location` should work but is not accepted
-    - `assignee_id` throws a cycle dependency error, but this can be avoided with the second approach (workaround)
+    - `datacenter` is deprecated and no longer works.
+    - `location` should work but is not accepted.
+    - `assignee_id` throws a cycle dependency error, but this can be avoided with the second approach (workaround).
 ### Workaround: 
  2. Creating the **server before the IP address** by using `assignee_id` in IP resource:
 ```
@@ -34,7 +33,7 @@ In our case this error can be ignored, because cloud-init restarts the host afte
 **Although we are not really comfortable with this workaround, it's the only one that works and we can fall back on.**
 
 ### Solution
-If it is not necessary to create the IP separately, its creation can be combined with the host like this:
+If it is not necessary to create the IP separately, their creation can be combined with the host like this:
 ```
 resource "hcloud_server" "gateway" {
   ...
