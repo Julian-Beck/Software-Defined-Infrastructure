@@ -72,20 +72,20 @@ resource "hcloud_server" "intern" {
     ipv4_enabled = false
     ipv6_enabled = false
   }
-    network {
+  network {
     network_id = hcloud_network.privateNet.id
     ip         = "10.0.1.30"
   }
 }
 
-# primary ip!! necessary for second server "gateway"
-resource "hcloud_primary_ip" "main" {
-  name        = "primary_ip_test"
-  type          = "ipv4"
-  assignee_type = "server"
-  assignee_id = hcloud_server.gateway.id
-  auto_delete   = true
-}
+# old setup: primary ip!! necessary for second server "gateway"
+# resource "hcloud_primary_ip" "main" {
+#   name        = "primary_ip_test"
+#   type          = "ipv4"
+#   assignee_type = "server"
+#   assignee_id = hcloud_server.gateway.id
+#   auto_delete   = true
+# }
 
 # gateway server 
 resource "hcloud_server" "gateway" {
@@ -99,6 +99,10 @@ resource "hcloud_server" "gateway" {
   network {
     network_id = hcloud_network.privateNet.id
     ip         = "10.0.1.20"
+  }
+  public_net {
+    ipv4_enabled = true
+    ipv6_enabled = true
   }
 }
 
@@ -119,6 +123,6 @@ resource "hcloud_network_subnet" "privateSubnet" {
 module "createSshKnownHosts" {
   source = "../modules/SshKnownHosts"
   loginUsername        = var.devopsUsername
-  serverNameOrIp       = hcloud_primary_ip.main.ip_address
+  serverNameOrIp       = hcloud_server.gateway.ipv4_address
   serverHostPublicKey  = tls_private_key.host.public_key_openssh
 }

@@ -75,7 +75,7 @@ A **`known_hosts` file** is a file that contains a list of IP addresses linked t
 
 ---
 
-### Volunme
+### Volume
 t- A **volume** is a data storage in the (Hetzner) cloud. It has a defined format and size.
 
 ---
